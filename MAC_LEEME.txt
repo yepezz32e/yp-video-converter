@@ -1,0 +1,2 @@
+YP Video Converter 1.4 — macOS
+Arrastra la aplicación a Applications. Para convertir archivos requiere FFmpeg instalado por separado (por ejemplo con Homebrew: brew install ffmpeg). La aplicación busca en /opt/homebrew/bin y /usr/local/bin. No requiere Python instalado. Sin activación; donaciones voluntarias. Esta compilación usa firma ad hoc, no notarización de Apple. Gatekeeper puede bloquearla. Verifica el origen antes de autorizar su apertura. Compatibilidad mínima y aceleración Apple pendientes de pruebas en equipos reales.

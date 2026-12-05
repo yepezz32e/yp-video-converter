@@ -1,0 +1,40 @@
+name: Compilar macOS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+      - name: Instalar compilador
+        run: python -m pip install 'pyinstaller>=6.11,<7'
+      - name: Compilar aplicacion
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name 'YP Video Converter' --icon assets/yp_logo.icns --add-data 'assets:assets' --osx-bundle-identifier com.yp-soluciones.videoconverter --target-architecture '${{ matrix.arch }}' yp_converter.py
+          codesign --verify --deep --strict 'dist/YP Video Converter.app'
+      - name: Crear imagen DMG
+        run: |
+          mkdir -p staging
+          ditto 'dist/YP Video Converter.app' 'staging/YP Video Converter.app'
+          ln -s /Applications staging/Applications
+          cp MAC_LEEME.txt staging/
+          hdiutil create -volname 'YP Video Converter' -srcfolder staging -ov -format UDZO 'YP_Video_Converter_Mac_${{ matrix.arch }}.dmg'
+          hdiutil verify 'YP_Video_Converter_Mac_${{ matrix.arch }}.dmg'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YP_Mac_${{ matrix.arch }}
+          path: YP_Video_Converter_Mac_${{ matrix.arch }}.dmg

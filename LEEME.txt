@@ -1,0 +1,23 @@
+YP SOLUCIONES TECNOLÓGICAS — VIDEO CONVERTER 1.3
+Aplicación independiente, sin activación, suscripciones, marcas de agua ni telemetría propia.
+
+WINDOWS 10/11
+1. Instala Python 3 desde https://www.python.org/downloads/windows/ (incluye Tkinter; habilita PATH si el instalador ofrece esa opcion). Los scripts detectan py o python.
+2. Ejecuta Instalar_FFmpeg.bat (requiere winget e internet). Alternativamente instala FFmpeg desde https://ffmpeg.org/download.html o coloca ffmpeg.exe y ffprobe.exe en esta carpeta.
+3. Ejecuta Iniciar.bat. Para crear un EXE, ejecuta Crear_EXE.bat. El resultado estará en dist. Si usas binarios FFmpeg locales, cópialos junto al EXE.
+4. Agrega archivos, selecciona formato y destino, e inicia la conversión.
+
+LOGOTIPO, ICONO Y BOTÓN DE APOYO
+- La interfaz usa ahora un logotipo YP en PNG transparente.
+- El ejecutable se compila con el icono assets\yp_logo.ico basado en el logotipo transparente.
+- Se agregó un botón "Donación / apoyar" que abre en el navegador la página:
+  https://yp-soluciones.com/descargas
+- Si Windows sigue mostrando el icono anterior, puede ser cache del explorador; cerrar sesión o reiniciar el Explorador suele actualizarlo.
+
+MP4/MKV/MOV: H.264/AAC. AVI: MPEG-4/MP3. WMV: WMV2/WMA. WEBM: VP9/Opus. MP3/WAV: extracción de audio.
+La altura seleccionada conserva la proporción; puede ampliar videos pequeños. Los tiempos son segundos. El modo unir utiliza el demultiplexor concat: requiere archivos con códecs y disposición de pistas compatibles. La aceleración de hardware se aplica solamente a H.264 y depende de los controladores, hardware y compilación de FFmpeg. Las conversiones se ejecutan secuencialmente por lotes. No se sobrescriben archivos existentes.
+
+El código propio puede usarse y modificarse sin pago ni activación. Python, FFmpeg y PyInstaller conservan sus respectivas licencias. FFmpeg no se incluye; si redistribuyes sus binarios, revisa las obligaciones aplicables y los derechos de patentes de los códecs.
+
+INSTALADOR DE WINDOWS
+Instala Inno Setup 6 desde https://jrsoftware.org/isdl.php. Ejecuta Crear_Instalador.bat. Se recompila el programa y se genera instalador\YP_Video_Converter_Setup.exe. El asistente ofrece una casilla de acceso directo en escritorio, marcada inicialmente, acceso en Inicio y desinstalacion. No requiere administrador. FFmpeg local o encontrado en PATH se copia al instalador si esta disponible; de lo contrario el usuario final debe instalarlo. Si redistribuyes FFmpeg incluye los avisos y codigo fuente exigidos por su licencia. No se ha compilado ni probado el instalador en Windows desde este entorno.
