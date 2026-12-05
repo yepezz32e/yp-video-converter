@@ -9,7 +9,7 @@ DONATION_URL = 'https://yp-soluciones.com/descargas'
 
 
 def binary(name):
-    for folder in (EXE_DIR, BASE, EXE_DIR / 'bin', BASE / 'bin', pathlib.Path('/opt/homebrew/bin'), pathlib.Path('/usr/local/bin')):
+    for folder in (EXE_DIR, BASE, EXE_DIR / 'bin', BASE / 'bin', BASE / 'vendor', pathlib.Path('/opt/homebrew/bin'), pathlib.Path('/usr/local/bin')):
         for suffix in ('.exe', ''):
             p = folder / (name + suffix)
             if p.is_file():
@@ -106,7 +106,7 @@ class App:
 
         right = tk.Frame(header, bg='#10263e')
         right.pack(side='right', fill='y', padx=20, pady=16)
-        tk.Label(right, text='EDICIÓN YP  •  v1.4', font=('Segoe UI', 10), fg='#c8e5e6', bg='#10263e').pack(anchor='e')
+        tk.Label(right, text='EDICIÓN YP  •  v1.5', font=('Segoe UI', 10), fg='#c8e5e6', bg='#10263e').pack(anchor='e')
         tk.Button(right, text='💖 Donación / apoyar', command=self.open_donation, bg='#c91c3a', fg='white', activebackground='#a4122d', activeforeground='white', relief='flat', font=('Segoe UI', 10, 'bold'), cursor='hand2', padx=14, pady=8).pack(anchor='e', pady=(12, 0))
 
         body = ttk.Frame(root, padding=18)

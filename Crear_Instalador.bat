@@ -12,9 +12,8 @@ if not defined ISCC (
 )
 call Crear_EXE.bat silent
 if errorlevel 1 exit /b 1
-if not exist "dist\ffmpeg.exe" for /f "delims=" %%I in ('where ffmpeg.exe 2^>nul') do if not exist "dist\ffmpeg.exe" copy /y "%%I" "dist\ffmpeg.exe" >nul
-if not exist "dist\ffprobe.exe" for /f "delims=" %%I in ('where ffprobe.exe 2^>nul') do if not exist "dist\ffprobe.exe" copy /y "%%I" "dist\ffprobe.exe" >nul
-if not exist "dist\ffmpeg.exe" echo AVISO: FFmpeg no incluido. El usuario final debera instalarlo.
+if not exist "dist\ffmpeg.exe" exit /b 1
+if not exist "dist\ffprobe.exe" exit /b 1
 "%ISCC%" Instalador.iss
 if errorlevel 1 (
  echo No se pudo generar el instalador.

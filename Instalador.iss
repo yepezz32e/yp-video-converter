@@ -1,7 +1,7 @@
 [Setup]
 AppId=YP.Soluciones.VideoConverter
 AppName=YP Video Converter
-AppVersion=1.3
+AppVersion=1.5
 AppPublisher=YP Soluciones Tecnologicas
 AppPublisherURL=https://yp-soluciones.com/
 DefaultDirName={localappdata}\Programs\YP Video Converter
@@ -22,8 +22,9 @@ Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "desktopicon"; Description: "Crear un acceso directo en el escritorio"; GroupDescription: "Accesos directos adicionales:"
 [Files]
 Source: "dist\YP_Video_Converter.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "dist\ffmpeg.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
-Source: "dist\ffprobe.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "dist\ffmpeg.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "dist\ffprobe.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "dist\FFmpeg_*.txt"; DestDir: "{app}\Licencias"; Flags: ignoreversion
 [Icons]
 Name: "{autoprograms}\YP Video Converter"; Filename: "{app}\YP_Video_Converter.exe"; WorkingDir: "{app}"
 Name: "{userdesktop}\YP Video Converter"; Filename: "{app}\YP_Video_Converter.exe"; WorkingDir: "{app}"; Tasks: desktopicon
